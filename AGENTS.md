@@ -27,6 +27,7 @@ Run from the repository root:
 
 ```bash
 npm install
+cp .env.example .env # first run only
 docker compose up -d
 npm run dev:web
 npm run dev:api

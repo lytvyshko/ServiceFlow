@@ -4,15 +4,15 @@ services:
     container_name: serviceflow-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: serviceflow
-      POSTGRES_PASSWORD: serviceflow_dev_password
-      POSTGRES_DB: serviceflow
+      POSTGRES_USER: ${POSTGRES_USER:-serviceflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-serviceflow_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-serviceflow}
     ports:
-      - '5434:5432'
+      - '${POSTGRES_PORT:-5444}:5432'
     volumes:
       - serviceflow_postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U serviceflow -d serviceflow']
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-serviceflow} -d ${POSTGRES_DB:-serviceflow}']
       interval: 5s
       timeout: 5s
       retries: 5
